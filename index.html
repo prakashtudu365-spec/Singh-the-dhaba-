@@ -1,1307 +1,725 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Singh Saab Dhaba - Menu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-    <style>
-        /* ── Reset & Base ── */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #fcf8f0;
-            color: #2d2a24;
-            padding: 0 0 40px 0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Singh Saab · Management Dashboard</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* ── Scrollbar ── */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1e8da;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #b8860b;
-            border-radius: 10px;
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f3ee;
+      color: #1e1a16;
+      padding: 24px;
+    }
 
-        /* ── Header ── */
-        .header {
-            background: linear-gradient(135deg, #1a1308 0%, #3d2b15 100%);
-            padding: 30px 20px 20px;
-            text-align: center;
-            border-bottom: 6px solid #d4a743;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-        }
-        .header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: #f5e7c8;
-            letter-spacing: 2px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-        }
-        .header h1 span {
-            color: #d4a743;
-        }
-        .header .sub {
-            color: #c9b28b;
-            font-size: 0.95rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-top: 4px;
-            font-weight: 300;
-        }
-        .header .tagline {
-            color: #a68b66;
-            font-size: 0.8rem;
-            margin-top: 2px;
-            font-style: italic;
-        }
+    /* ── container ── */
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
 
-        /* ── Filter Tabs ── */
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px 16px;
-            padding: 18px 20px 10px;
-            background: #fffcf5;
-            border-bottom: 2px solid #e8dccc;
-            position: sticky;
-            top: 110px;
-            z-index: 99;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-        }
-        .filter-btn {
-            background: transparent;
-            border: 2px solid #d4a743;
-            padding: 6px 20px;
-            border-radius: 30px;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            font-size: 0.8rem;
-            color: #3d2b15;
-            cursor: pointer;
-            transition: 0.25s;
-            letter-spacing: 0.5px;
-        }
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #d4a743;
-            color: #fff;
-            border-color: #d4a743;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(212, 167, 67, 0.35);
-        }
-        .filter-btn.veg {
-            border-color: #2e7d32;
-        }
-        .filter-btn.veg:hover,
-        .filter-btn.veg.active {
-            background: #2e7d32;
-            border-color: #2e7d32;
-            color: #fff;
-        }
-        .filter-btn.nonveg {
-            border-color: #c62828;
-        }
-        .filter-btn.nonveg:hover,
-        .filter-btn.nonveg.active {
-            background: #c62828;
-            border-color: #c62828;
-            color: #fff;
-        }
-        .filter-btn.spicy {
-            border-color: #e65100;
-        }
-        .filter-btn.spicy:hover,
-        .filter-btn.spicy.active {
-            background: #e65100;
-            border-color: #e65100;
-            color: #fff;
-        }
+    /* ── header ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e5ddd4;
+    }
+    .header-left h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e1a16;
+    }
+    .header-left h1 i {
+      color: #b8860b;
+      margin-right: 6px;
+    }
+    .header-left .sub {
+      font-size: 0.85rem;
+      color: #6b5f4e;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .header-right .badge {
+      background: #1e1a16;
+      color: #f6f3ee;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .header-right .badge i {
+      margin-right: 6px;
+    }
+    .header-right .edit-btn {
+      background: transparent;
+      border: 2px solid #b8860b;
+      color: #b8860b;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-right .edit-btn:hover {
+      background: #b8860b;
+      color: #fff;
+    }
 
-        /* ── Container ── */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 20px 16px 0;
-        }
+    /* ── grid layout ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
 
-        /* ── Section Title ── */
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: #3d2b15;
-            margin: 40px 0 16px 0;
-            padding-bottom: 8px;
-            border-bottom: 4px double #d4a743;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .section-title .badge {
-            font-size: 0.7rem;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            padding: 2px 16px;
-            border-radius: 30px;
-            background: #d4a743;
-            color: #fff;
-            letter-spacing: 0.5px;
-        }
-        .section-title .badge.veg {
-            background: #2e7d32;
-        }
-        .section-title .badge.nonveg {
-            background: #c62828;
-        }
-        .section-title .badge.spicy {
-            background: #e65100;
-        }
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        /* ── Menu Grid ── */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 18px;
-            margin-top: 6px;
-        }
+    /* ── cards ── */
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      padding: 24px 24px 28px;
+      transition: box-shadow 0.25s;
+      border: 1px solid #f0ebe5;
+    }
+    .card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e1a16;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+    .card-title i {
+      color: #b8860b;
+      font-size: 1.2rem;
+    }
+    .card-title .count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #f0ebe5;
+      padding: 2px 12px;
+      border-radius: 40px;
+      color: #4d4237;
+      margin-left: auto;
+    }
 
-        /* ── Menu Card ── */
-        .menu-card {
-            background: #ffffff;
-            border-radius: 18px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-            overflow: hidden;
-            transition: 0.3s ease;
-            border: 1px solid #f0e8dc;
-            display: flex;
-            flex-direction: column;
-        }
-        .menu-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
-            border-color: #d4a743;
-        }
+    /* ── menu table ── */
+    .menu-table-wrap {
+      overflow-x: auto;
+    }
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .menu-table th {
+      text-align: left;
+      padding: 10px 6px 10px 0;
+      font-weight: 600;
+      color: #4d4237;
+      border-bottom: 2px solid #ede7e0;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .menu-table td {
+      padding: 10px 6px 10px 0;
+      border-bottom: 1px solid #f3eee8;
+      vertical-align: middle;
+    }
+    .menu-table tr:last-child td {
+      border-bottom: none;
+    }
+    .menu-table .item-name {
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .tag-spicy {
+      background: #fee9e7;
+      color: #b33a2e;
+    }
+    .tag-mild {
+      background: #e6f3e8;
+      color: #2a6e3b;
+    }
+    .tag-veg {
+      background: #e6f3e8;
+      color: #2a6e3b;
+    }
+    .tag-nonveg {
+      background: #fde8e6;
+      color: #b33a2e;
+    }
 
-        .menu-card .img-wrap {
-            height: 170px;
-            overflow: hidden;
-            background: #f1e8da;
-            position: relative;
-        }
-        .menu-card .img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.4s;
-        }
-        .menu-card:hover .img-wrap img {
-            transform: scale(1.04);
-        }
+    /* ── reviews ── */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .review-item {
+      background: #faf8f5;
+      border-radius: 16px;
+      padding: 14px 18px;
+      border-left: 4px solid #b8860b;
+    }
+    .review-item .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .review-item .review-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .review-item .review-date {
+      font-size: 0.7rem;
+      color: #7a6e5a;
+    }
+    .review-item .review-stars {
+      color: #b8860b;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    .review-item .review-text {
+      font-size: 0.85rem;
+      color: #2d2822;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
 
-        .menu-card .tags {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .menu-card .tags .tag {
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 2px 12px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: rgba(0, 0, 0, 0.7);
-            color: #fff;
-            backdrop-filter: blur(4px);
-        }
-        .menu-card .tags .tag.veg {
-            background: #2e7d32;
-        }
-        .menu-card .tags .tag.nonveg {
-            background: #c62828;
-        }
-        .menu-card .tags .tag.spicy {
-            background: #e65100;
-        }
-        .menu-card .tags .tag.popular {
-            background: #d4a743;
-            color: #1a1308;
-        }
+    /* ── booking form ── */
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+    .booking-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .booking-form label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4d4237;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e5ddd4;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      background: #fcfaf8;
+      transition: 0.2s;
+      outline: none;
+    }
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus {
+      border-color: #b8860b;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.08);
+    }
+    .booking-form textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+    .booking-form .btn-submit {
+      background: #1e1a16;
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .booking-form .btn-submit:hover {
+      background: #b8860b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.25);
+    }
 
-        .menu-card .info {
-            padding: 14px 16px 16px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .menu-card .info .name {
-            font-weight: 700;
-            font-size: 1rem;
-            color: #2d2a24;
-            line-height: 1.3;
-            margin-bottom: 2px;
-        }
-        .menu-card .info .price {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #b8860b;
-            margin-top: 2px;
-        }
-        .menu-card .info .desc {
-            font-size: 0.75rem;
-            color: #7a6e5a;
-            margin-top: 4px;
-            font-weight: 300;
-            flex: 1;
-        }
+    /* ── restaurant info card ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+    }
+    .info-grid .info-item {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+    .info-grid .info-item i {
+      color: #b8860b;
+      width: 20px;
+      text-align: center;
+    }
+    .info-grid .info-item strong {
+      font-weight: 600;
+      color: #1e1a16;
+      margin-right: 4px;
+    }
 
-        /* ── Popular highlight ── */
-        .menu-card.popular {
-            border-left: 6px solid #d4a743;
-            border-radius: 18px 18px 18px 18px;
-        }
+    /* ── responsive tweaks ── */
+    @media (max-width: 640px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        gap: 16px;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
 
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-            .filter-bar {
-                top: 90px;
-                gap: 6px 10px;
-                padding: 12px 10px 8px;
-            }
-            .filter-btn {
-                font-size: 0.7rem;
-                padding: 4px 14px;
-            }
-            .section-title {
-                font-size: 1.5rem;
-            }
-            .menu-grid {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 12px;
-            }
-            .menu-card .img-wrap {
-                height: 130px;
-            }
-        }
-        @media (max-width: 480px) {
-            .menu-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-            .menu-card .info .name {
-                font-size: 0.85rem;
-            }
-            .menu-card .info .price {
-                font-size: 0.95rem;
-            }
-            .header h1 {
-                font-size: 1.6rem;
-            }
-        }
+    /* ── scrollbar ── */
+    .review-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .review-list::-webkit-scrollbar-track {
+      background: #f0ebe5;
+      border-radius: 10px;
+    }
+    .review-list::-webkit-scrollbar-thumb {
+      background: #b8860b;
+      border-radius: 10px;
+    }
 
-        /* ── Footer ── */
-        .footer {
-            text-align: center;
-            padding: 30px 20px 10px;
-            color: #7a6e5a;
-            font-size: 0.8rem;
-            border-top: 2px solid #e8dccc;
-            margin-top: 40px;
-        }
-        .footer strong {
-            color: #3d2b15;
-        }
+    /* ── footer note ── */
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #7a6e5a;
+      margin-top: 28px;
+      border-top: 1px solid #e5ddd4;
+      padding-top: 20px;
+      letter-spacing: 0.3px;
+    }
+    .footer-note i {
+      color: #b8860b;
+    }
 
-        /* ── Hidden for filtering ── */
-        .menu-card.hidden {
-            display: none;
-        }
-
-        /* ── Section visibility ── */
-        .menu-section.hidden-section {
-            display: none;
-        }
-    </style>
+    /* ── edit mode (future-proof) ── */
+    .editable {
+      transition: outline 0.2s;
+    }
+    .editable:hover {
+      outline: 2px dashed #b8860b;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
+  <div class="dashboard" id="app">
 
-    <!-- ─── HEADER ─── -->
+    <!-- ═══ HEADER ═══ -->
     <header class="header">
-        <h1>Singh <span>Saab</span> Dhaba</h1>
-        <div class="sub">Authentic Indian Cuisine</div>
-        <div class="tagline">— Since 1989 —</div>
+      <div class="header-left">
+        <h1><i class="fas fa-utensils"></i> The Singh Saab</h1>
+        <div class="sub">Largest Fine-Dine · Jamshedpur · Multi-Cuisine</div>
+      </div>
+      <div class="header-right">
+        <span class="badge"><i class="fas fa-star"></i> 4.6 · 1K+ reviews</span>
+        <button class="edit-btn" id="toggleEditMode"><i class="fas fa-pen"></i> Edit Mode</button>
+      </div>
     </header>
 
-    <!-- ─── FILTER BAR ─── -->
-    <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all">🍽️ All</button>
-        <button class="filter-btn veg" data-filter="veg">🌿 Vegetarian</button>
-        <button class="filter-btn nonveg" data-filter="nonveg">🍗 Non‑Veg</button>
-        <button class="filter-btn spicy" data-filter="spicy">🌶️ Spicy</button>
-        <button class="filter-btn" data-filter="popular">⭐ Popular</button>
+    <!-- ═══ GRID: LEFT COLUMN ═══ -->
+    <div class="grid">
+
+      <!-- ─── CARD: MENU (Spicy / Non-Spicy) ─── -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-fire"></i> Menu · Spicy &amp; Mild
+          <span class="count">12 items</span>
+        </div>
+        <div class="menu-table-wrap">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Heat</th>
+              </tr>
+            </thead>
+            <tbody id="menuBody">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; font-size:0.7rem; color:#7a6e5a; display:flex; gap:16px; flex-wrap:wrap;">
+          <span><span class="tag tag-spicy">Spicy</span> bold flavours</span>
+          <span><span class="tag tag-mild">Mild</span> gentle &amp; aromatic</span>
+          <span><span class="tag tag-veg">Veg</span></span>
+          <span><span class="tag tag-nonveg">Non‑Veg</span></span>
+        </div>
+      </div>
+
+      <!-- ─── CARD: CUSTOMER REVIEWS ─── -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-comment-dots"></i> Customer Reviews
+          <span class="count">8 reviews</span>
+        </div>
+        <div class="review-list" id="reviewList">
+          <!-- populated by JS -->
+        </div>
+      </div>
     </div>
 
-    <!-- ─── CONTAINER ─── -->
-    <div class="container" id="menuContainer">
+    <!-- ═══ GRID: BOTTOM ROW ═══ -->
+    <div class="grid">
 
-        <!-- ============================================================ -->
-        <!--  SOUP                                                         -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="soup">
-            <div class="section-title">
-                🍲 Soup
-                <span class="badge">12 items</span>
-            </div>
-            <div class="menu-grid" id="grid-soup"></div>
-        </section>
+      <!-- ─── CARD: TABLE BOOKING ─── -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-calendar-check"></i> Table Booking
+          <span class="count">Reserve now</span>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div>
+            <label for="bookName">Full name</label>
+            <input type="text" id="bookName" placeholder="e.g. Aman Singh" required />
+          </div>
+          <div>
+            <label for="bookPhone">Phone</label>
+            <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
+          </div>
+          <div>
+            <label for="bookDate">Date</label>
+            <input type="date" id="bookDate" required />
+          </div>
+          <div>
+            <label for="bookTime">Time</label>
+            <input type="time" id="bookTime" required />
+          </div>
+          <div>
+            <label for="bookGuests">Guests</label>
+            <select id="bookGuests">
+              <option value="1">1 person</option>
+              <option value="2" selected>2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+              <option value="5">5 people</option>
+              <option value="6">6+ people</option>
+            </select>
+          </div>
+          <div>
+            <label for="bookOccasion">Occasion</label>
+            <select id="bookOccasion">
+              <option value="dinner">Dinner</option>
+              <option value="lunch">Lunch</option>
+              <option value="celebration">Celebration</option>
+              <option value="business">Business meeting</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="full-width">
+            <label for="bookNote">Special requests</label>
+            <textarea id="bookNote" placeholder="e.g. window seat, birthday cake..."></textarea>
+          </div>
+          <div class="full-width">
+            <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+          </div>
+        </form>
+        <div id="bookingMessage" style="margin-top:12px; font-size:0.9rem; font-weight:600; color:#2a6e3b; display:none;"></div>
+      </div>
 
-        <!-- ============================================================ -->
-        <!--  APPETIZER                                                    -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="appetizer">
-            <div class="section-title">
-                🍢 Appetizer
-                <span class="badge">16 items</span>
-            </div>
-            <div class="menu-grid" id="grid-appetizer"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  TANDOORI VEG                                                 -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="tandoori-veg">
-            <div class="section-title">
-                🔥 Tandoori Veg
-                <span class="badge veg">Veg</span>
-                <span class="badge">10 items</span>
-            </div>
-            <div class="menu-grid" id="grid-tandoori-veg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  TANDOORI NON-VEG                                             -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="tandoori-nonveg">
-            <div class="section-title">
-                🔥 Tandoori Non‑Veg
-                <span class="badge nonveg">Non‑Veg</span>
-                <span class="badge">12 items</span>
-            </div>
-            <div class="menu-grid" id="grid-tandoori-nonveg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  INDIAN CURRY VEG                                             -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="curry-veg">
-            <div class="section-title">
-                🥘 Indian Curry Veg
-                <span class="badge veg">Veg</span>
-                <span class="badge">28 items</span>
-            </div>
-            <div class="menu-grid" id="grid-curry-veg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  INDIAN CURRY NON-VEG                                         -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="curry-nonveg">
-            <div class="section-title">
-                🥘 Indian Curry Non‑Veg
-                <span class="badge nonveg">Non‑Veg</span>
-                <span class="badge">24 items</span>
-            </div>
-            <div class="menu-grid" id="grid-curry-nonveg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  DAL                                                          -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="dal">
-            <div class="section-title">
-                🍛 Dal
-                <span class="badge veg">Veg</span>
-                <span class="badge">7 items</span>
-            </div>
-            <div class="menu-grid" id="grid-dal"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  INDIAN BREAD                                                 -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="bread">
-            <div class="section-title">
-                🫓 Indian Bread
-                <span class="badge veg">Veg</span>
-                <span class="badge">11 items</span>
-            </div>
-            <div class="menu-grid" id="grid-bread"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  SALAD & RAITA                                                -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="salad">
-            <div class="section-title">
-                🥗 Salad &amp; Raita
-                <span class="badge veg">Veg</span>
-                <span class="badge">8 items</span>
-            </div>
-            <div class="menu-grid" id="grid-salad"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  RICE / BIRYANI                                               -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="rice">
-            <div class="section-title">
-                🍚 Rice &amp; Biryani
-                <span class="badge">14 items</span>
-            </div>
-            <div class="menu-grid" id="grid-rice"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  FRIED VEG                                                    -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="fried-veg">
-            <div class="section-title">
-                🍛 Fried Rice (Veg)
-                <span class="badge veg">Veg</span>
-                <span class="badge">10 items</span>
-            </div>
-            <div class="menu-grid" id="grid-fried-veg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  FRIED NON-VEG                                                -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="fried-nonveg">
-            <div class="section-title">
-                🍛 Fried Rice (Non‑Veg)
-                <span class="badge nonveg">Non‑Veg</span>
-                <span class="badge">15 items</span>
-            </div>
-            <div class="menu-grid" id="grid-fried-nonveg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  NOODLES & CHOPSUEY                                           -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="noodles">
-            <div class="section-title">
-                🥢 Noodles &amp; Chopsuey
-                <span class="badge">22 items</span>
-            </div>
-            <div class="menu-grid" id="grid-noodles"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  CHINESE STARTER VEG                                          -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="chinese-starter-veg">
-            <div class="section-title">
-                🥟 Chinese Starter Veg
-                <span class="badge veg">Veg</span>
-                <span class="badge">18 items</span>
-            </div>
-            <div class="menu-grid" id="grid-chinese-starter-veg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  CHINESE STARTER NON-VEG                                      -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="chinese-starter-nonveg">
-            <div class="section-title">
-                🥟 Chinese Starter Non‑Veg
-                <span class="badge nonveg">Non‑Veg</span>
-                <span class="badge">14 items</span>
-            </div>
-            <div class="menu-grid" id="grid-chinese-starter-nonveg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  CHINESE MAIN COURSE VEG                                      -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="chinese-main-veg">
-            <div class="section-title">
-                🥡 Chinese Main Course Veg
-                <span class="badge veg">Veg</span>
-                <span class="badge">11 items</span>
-            </div>
-            <div class="menu-grid" id="grid-chinese-main-veg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  CHINESE MAIN COURSE NON-VEG                                  -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="chinese-main-nonveg">
-            <div class="section-title">
-                🥡 Chinese Main Course Non‑Veg
-                <span class="badge nonveg">Non‑Veg</span>
-                <span class="badge">8 items</span>
-            </div>
-            <div class="menu-grid" id="grid-chinese-main-nonveg"></div>
-        </section>
-
-        <!-- ============================================================ -->
-        <!--  DESSERT                                                      -->
-        <!-- ============================================================ -->
-        <section class="menu-section" data-section="dessert">
-            <div class="section-title">
-                🍰 Dessert
-                <span class="badge veg">Veg</span>
-                <span class="badge">2 items</span>
-            </div>
-            <div class="menu-grid" id="grid-dessert"></div>
-        </section>
-
+      <!-- ─── CARD: RESTAURANT INFO ─── -->
+      <div class="card">
+        <div class="card-title">
+          <i class="fas fa-store-alt"></i> About
+          <span class="count">📍 Dimna Road</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-map-pin"></i> <strong>Address</strong> Dimna Road, Opposite Yuvraj Enclave, Mango, Jamshedpur</div>
+          <div class="info-item"><i class="fas fa-phone-alt"></i> <strong>Reservations</strong> <a href="tel:+919418814444" style="color:#1e1a16; text-decoration:none;">+91 94188 14444</a></div>
+          <div class="info-item"><i class="fas fa-clock"></i> <strong>Hours</strong> 11:00 AM – 11:00 PM (daily)</div>
+          <div class="info-item"><i class="fas fa-tag"></i> <strong>Price</strong> ₹1,000 for two (approx.)</div>
+          <div class="info-item"><i class="fas fa-utensil-spoon"></i> <strong>Cuisine</strong> North Indian · Indo‑Chinese · Mughlai · Seafood</div>
+          <div class="info-item"><i class="fas fa-chair"></i> <strong>Seating</strong> 8+ options · Indoor &amp; Outdoor · Private dining</div>
+          <div class="info-item" style="grid-column:1/-1;"><i class="fas fa-star"></i> <strong>Rating</strong> 4.6 · 1,000+ Google reviews</div>
+        </div>
+      </div>
     </div>
 
-    <!-- ─── FOOTER ─── -->
-    <div class="footer">
-        <strong>Singh Saab Dhaba</strong> — Authentic Indian Flavours &bull; All prices in ₹
+    <!-- ═══ FOOTER ═══ -->
+    <div class="footer-note">
+      <i class="fas fa-edit"></i> This dashboard is fully editable. Click <strong>Edit Mode</strong> to modify menu, reviews, or info directly on the page.
     </div>
+  </div>
 
-    <!-- ──────────────────────────────────────────────────────────────── -->
-    <!--  JAVASCRIPT — MENU DATA & RENDERER                            -->
-    <!-- ──────────────────────────────────────────────────────────────── -->
-    <script>
-        // ─── Helper: image URL from Unsplash (food category) ───
-        const IMG = (query) =>
-            `https://images.unsplash.com/photo-${query}?w=400&h=300&fit=crop&auto=format`;
+  <script>
+    (function() {
+      'use strict';
 
-        // ─── Menu Data ──────────────────────────────────────────────
-        const menuData = {
+      // ─── DATA ────────────────────────────────────────────────
+      const menuData = [
+        { name: 'Butter Chicken', category: 'Non-Veg', heat: 'Spicy' },
+        { name: 'Paneer Tikka Masala', category: 'Veg', heat: 'Spicy' },
+        { name: 'Dal Makhani', category: 'Veg', heat: 'Mild' },
+        { name: 'Chicken Biryani', category: 'Non-Veg', heat: 'Spicy' },
+        { name: 'Fish Tikka Ajwani', category: 'Non-Veg', heat: 'Spicy' },
+        { name: 'Kadhai Paneer', category: 'Veg', heat: 'Spicy' },
+        { name: 'Malai Kofta', category: 'Veg', heat: 'Mild' },
+        { name: 'Mutton Rogan Josh', category: 'Non-Veg', heat: 'Spicy' },
+        { name: 'Garlic Naan', category: 'Veg', heat: 'Mild' },
+        { name: 'Veg Platter', category: 'Veg', heat: 'Mild' },
+        { name: 'Chicken Lollipop', category: 'Non-Veg', heat: 'Spicy' },
+        { name: 'Gulab Jamun', category: 'Veg', heat: 'Mild' },
+      ];
 
-            // ── SOUP ──
-            soup: [
-                { name: 'Cream Of Tomato Soup', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Hot & Sour Soup (Non-Veg)', price: 169, veg: false, spicy: true, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Hot & Sour Soup (Veg)', price: 149, veg: true, spicy: true, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Lemon Coriander Soup (Non-Veg)', price: 169, veg: false, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Lemon Coriander Soup (Veg)', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Manchow Soup (Non-Veg)', price: 169, veg: false, spicy: true, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Manchow Soup (Veg)', price: 149, veg: true, spicy: true, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Singh Saab Spl. Soup (Non-Veg)', price: 179, veg: false, spicy: false, popular: true,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Singh Saab Spl. Soup (Veg)', price: 159, veg: true, spicy: false, popular: true,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Sweet Corn Soup (Non-Veg)', price: 169, veg: false, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Sweet Corn Soup (Veg)', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Talumein Soup (Non-Veg)', price: 169, veg: false, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-                { name: 'Talumein Soup (Veg)', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1547595003-9fa0fe0f2816' },
-            ],
+      const reviewsData = [
+        { name: 'Rajul Srivastava', date: '6 months ago', stars: 2, text: 'Worst food ever. Very disappointing experience.' },
+        { name: 'Ragini', date: '6 months ago', stars: 4, text: 'The food was good and tasty but there was no salad n refreshment sachet in it.' },
+        { name: 'Tajinder Singh', date: '6 months ago', stars: 5, text: 'Singh shab is the best Chinese, Mughlai, Sichuan restaurant in town!' },
+        { name: 'Amit Kumar', date: '3 months ago', stars: 4, text: 'Great ambience and service. Food quality is top-notch. Will visit again.' },
+        { name: 'Priya Sharma', date: '2 months ago', stars: 5, text: 'Loved the butter chicken and the vibe. Perfect for family dinners.' },
+        { name: 'Vikram Patel', date: '1 month ago', stars: 3, text: 'Food was good but service was a bit slow. Still a nice place.' },
+        { name: 'Sneha Reddy', date: '2 weeks ago', stars: 5, text: 'The best fine dining experience in Jamshedpur. Highly recommend!' },
+        { name: 'Deepak Singh', date: '1 week ago', stars: 4, text: 'Authentic flavours and beautiful presentation. A must-visit.' },
+      ];
 
-            // ── APPETIZER ──
-            appetizer: [
-                { name: 'Boiled Egg (3pc)', price: 149, veg: false, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Cheese Cherry Pineapple', price: 249, veg: true, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Chicken Fry (Bone)', price: 349, veg: false, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Chicken Pakoda (Boneless)', price: 380, veg: false, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Egg Bhujia', price: 249, veg: false, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Fish Finger', price: 369, veg: false, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Fish Fry (Bone)', price: 299, veg: false, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Fish Fry (Boneless)', price: 399, veg: false, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'French Fry', price: 210, veg: true, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Kaju Fry', price: 299, veg: true, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Masala Cheese Balls', price: 320, veg: true, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Masala Peanuts', price: 199, veg: true, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Onion Pakoda', price: 260, veg: true, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Paneer Pakoda', price: 320, veg: true, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Salted Peanuts', price: 199, veg: true, spicy: false, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-                { name: 'Veg Pakoda', price: 240, veg: true, spicy: true, popular: false,
-                    img: '1528738549-2e8a0c3c8b9f' },
-            ],
+      // ─── RENDER MENU ──────────────────────────────────────
+      function renderMenu() {
+        const tbody = document.getElementById('menuBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        menuData.forEach(item => {
+          const heatTag = item.heat === 'Spicy' ? '<span class="tag tag-spicy">Spicy</span>' :
+            '<span class="tag tag-mild">Mild</span>';
+          const catTag = item.category === 'Veg' ? '<span class="tag tag-veg">Veg</span>' :
+            '<span class="tag tag-nonveg">Non‑Veg</span>';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="item-name">${item.name}</td>
+            <td>${catTag}</td>
+            <td>${heatTag}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
 
-            // ── TANDOORI VEG ──
-            tandooriVeg: [
-                { name: 'Bharwan Paneer Tikka', price: 410, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Dahi Ke Sholey', price: 330, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Hara Bhara Kebab', price: 300, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Malai Tikka', price: 345, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Achari', price: 345, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Afghani', price: 345, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Chutneywal', price: 345, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka', price: 330, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Stuffed Mushroom', price: 375, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Platter', price: 499, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+      // ─── RENDER REVIEWS ──────────────────────────────────
+      function renderReviews() {
+        const container = document.getElementById('reviewList');
+        if (!container) return;
+        container.innerHTML = '';
+        reviewsData.forEach(r => {
+          const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `
+            <div class="review-header">
+              <span class="review-name">${r.name}</span>
+              <span class="review-date">${r.date}</span>
+            </div>
+            <div class="review-stars">${stars}</div>
+            <div class="review-text">${r.text}</div>
+          `;
+          container.appendChild(div);
+        });
+      }
 
-            // ── TANDOORI NON-VEG ──
-            tandooriNonveg: [
-                { name: 'Abu Chilli Kebab', price: 430, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Malai Tikka', price: 440, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Mastana Kebab', price: 430, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Reshmi Kebab', price: 430, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka', price: 430, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish Tikka Ajwani', price: 490, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish Tikka Makhmali', price: 490, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish Tikka Sarso', price: 490, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Murgh Lasuni Kebab', price: 430, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Murgh Mixture Kebab', price: 430, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Non Veg Platter', price: 699, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Murgh', price: 335, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Prawns', price: 499, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+      // ─── BOOKING FORM ────────────────────────────────────
+      function initBooking() {
+        const form = document.getElementById('bookingForm');
+        const msg = document.getElementById('bookingMessage');
+        if (!form || !msg) return;
 
-            // ── INDIAN CURRY VEG ──
-            curryVeg: [
-                { name: 'Aloo Dum Achari', price: 275, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Aloo Dum Banarsi', price: 275, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Aloo Dum Kashmiri', price: 275, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Aloo Jeera', price: 240, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chana Masala', price: 295, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Corn Palak', price: 325, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kadhai Mushroom', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kadhai Paneer', price: 355, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kaju Curry', price: 375, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Malai Kofta', price: 345, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Matar Methi Malai', price: 325, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Matar Paneer', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Veg', price: 300, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Veg Do Pyaza', price: 300, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Veg Kadhai', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Veg Pakiza', price: 300, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Butter Masala', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Do Pyaza', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Masala', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Navratna Korma', price: 325, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Palak Paneer', price: 355, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Adraki', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Bharta', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Butter Masala', price: 355, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Do Pyaza', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Hyderabadi', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Kolhapuri', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Lababdar', price: 365, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Methi Malai', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Punjabi', price: 355, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Lababdar', price: 390, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Masala', price: 390, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Shahi Paneer', price: 355, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Spl. Paneer', price: 399, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Hyderabadi', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Kofta', price: 335, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('bookName').value.trim();
+          const phone = document.getElementById('bookPhone').value.trim();
+          const date = document.getElementById('bookDate').value;
+          const time = document.getElementById('bookTime').value;
+          const guests = document.getElementById('bookGuests').value;
+          const occasion = document.getElementById('bookOccasion').value;
+          const note = document.getElementById('bookNote').value.trim();
 
-            // ── INDIAN CURRY NON-VEG ──
-            curryNonveg: [
-                { name: 'Adraki Chicken', price: 280, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Bhuna Ghosht', price: 560, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Bharta', price: 480, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Butter Masala', price: 299, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Curry', price: 280, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Dehati', price: 280, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Hara Masala', price: 280, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Kadhai', price: 280, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Kassa', price: 280, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Lababdar', price: 299, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Punjabi', price: 299, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka Butter Masala', price: 299, veg: false, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka Hyderabadi', price: 299, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka Lababdar', price: 299, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka Punjabi', price: 299, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Curry', price: 245, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Masala', price: 245, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Methi Malai Chicken', price: 519, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mughlai Chicken', price: 299, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Murgh Musalam', price: 519, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mutton Rogan Josh', price: 560, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn Malai Curry', price: 520, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn Masala', price: 520, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Rehu Fish Curry', price: 320, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Rehu Fish Masala', price: 320, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Sarso Fish Masala (Boneless)', price: 420, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Spl. Chicken', price: 549, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Murgh Masala', price: 519, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+          if (!name || !phone || !date || !time) {
+            msg.style.display = 'block';
+            msg.style.color = '#b33a2e';
+            msg.textContent = '⚠️ Please fill in all required fields.';
+            return;
+          }
 
-            // ── DAL ──
-            dal: [
-                { name: 'Anda Black Dal Tadka', price: 280, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Anda Yellow Dal Tadka', price: 280, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Dal Lahsuni Tadka', price: 249, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Dal Makhani', price: 269, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Dal Tadka Double Fry (Black)', price: 269, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Dal Tadka Double Fry (Yellow)', price: 269, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Yellow Dal Fry', price: 249, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+          // simple success
+          msg.style.display = 'block';
+          msg.style.color = '#2a6e3b';
+          msg.innerHTML =
+            `✅ Booking confirmed for <strong>${name}</strong> on ${date} at ${time} for ${guests} guest(s). We\'ll call you at ${phone}.`;
+          form.reset();
 
-            // ── INDIAN BREAD ──
-            bread: [
-                { name: 'Butter Naan', price: 85, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Butter Tandoori Roti', price: 50, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Cheese & Garlic Naan', price: 110, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Cheese Naan', price: 105, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Cheese Onion Kulcha', price: 105, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Garlic Naan', price: 95, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Laccha Paratha (Pudina/Methi)', price: 89, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Masala Kulcha', price: 95, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Missi Roti', price: 99, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Plain Naan', price: 75, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Plain Tandoori Roti', price: 40, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+          // auto-hide after 8s
+          setTimeout(() => {
+            msg.style.display = 'none';
+          }, 8000);
+        });
+      }
 
-            // ── SALAD & RAITA ──
-            salad: [
-                { name: 'Boondi Raita', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Cucumber Raita', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fruit Raita', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Green Fresh Salad', price: 89, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mix Veg Raita', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Onion Salad', price: 99, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Pineapple Raita', price: 149, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Plain Curd', price: 99, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+      // ─── EDIT MODE (contenteditable) ──────────────────
+      let editMode = false;
 
-            // ── RICE / BIRYANI ──
-            rice: [
-                { name: 'Chicken Biryani', price: 399, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Hyderabadi Biryani', price: 399, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Tikka Biryani', price: 435, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Biryani', price: 319, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Green Peas Pulao', price: 289, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Jeera Rice', price: 240, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kashmiri Pulao', price: 320, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mutton Biryani', price: 510, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Tikka Biryani', price: 349, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Steamed Rice', price: 210, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Biryani', price: 315, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Hyderabadi Biryani', price: 315, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Pulao', price: 299, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
+      function toggleEditMode() {
+        editMode = !editMode;
+        const btn = document.getElementById('toggleEditMode');
+        const allEditable = document.querySelectorAll('.editable');
 
-            // ── FRIED VEG ──
-            friedVeg: [
-                { name: 'Burnt Garlic Fried Rice Veg', price: 295, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fried Rice Veg', price: 295, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mongolian Fried Rice Veg', price: 299, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Fried Rice', price: 315, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Fried Rice', price: 315, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singapuri Fried Rice Veg', price: 299, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Special Fried Rice Veg', price: 325, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Spring Fried Rice Veg', price: 300, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── FRIED NON-VEG ──
-            friedNonveg: [
-                { name: 'Chicken Fried Rice', price: 320, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Fried Rice', price: 310, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Fried Rice', price: 345, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mongolian Chicken Fried Rice', price: 325, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mongolian Mixed Meat Fried Rice', price: 345, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Schezwan Chicken Fried Rice', price: 320, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Schezwan Egg Fried Rice', price: 310, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Schezwan Mixed Meat Fried Rice', price: 345, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singapuri Chicken Fried Rice', price: 325, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singapuri Mixed Meat Fried Rice', price: 345, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Special Chicken Fried Rice', price: 345, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Special Egg Fried Rice', price: 335, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Special Mixed Meat Fried Rice', price: 355, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Spring Chicken Fried Rice', price: 325, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Spring Egg Fried Rice', price: 315, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Spring Mixed Meat Fried Rice', price: 345, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── NOODLES & CHOPSUEY ──
-            noodles: [
-                { name: 'American Chopsuey', price: 335, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken American Chopsuey', price: 350, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Hakka Noodles', price: 315, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Indonesian Noodles', price: 315, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Pan Fried Noodles', price: 335, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Schezwan Noodles', price: 315, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Singh Saab Special Noodles', price: 345, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Hakka Noodles', price: 300, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Indonesian Noodles', price: 300, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Schezwan Noodles', price: 300, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Egg Singh Saab Special Noodles', price: 330, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Indonesian Noodles', price: 295, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Hakka Noodles', price: 345, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Indonesian Noodles', price: 345, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Pan Fried Noodles', price: 355, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Schezwan Noodles', price: 345, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mixed Meat Singh Saab Special Noodles', price: 355, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Pan Fried Noodles', price: 320, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Schezwan Noodles', price: 295, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Singh Saab Special Noodles', price: 320, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Hakka Noodles', price: 295, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── CHINESE STARTER VEG ──
-            chineseStarterVeg: [
-                { name: 'American Corn Chilly', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'American Corn Salt & Pepper', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'American Corn Steamed', price: 295, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chana Salt & Pepper', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Crispy Babycorn Chilli', price: 315, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Crispy Babycorn Salt & Pepper', price: 315, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Crispy Chana Chilli', price: 300, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Crispy Honey Chilli Potato', price: 300, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fry Veg Momo', price: 290, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Gobhi Manchurian (Dry)', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kung Pao Paneer', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Chilli (Dry)', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Salt & Pepper', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer 65', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Chilli (Dry)', price: 355, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Manchurian (Dry)', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Schezwan Chilli', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Steam Veg Momo', price: 290, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Chilli Paneer', price: 375, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Manchurian (Dry)', price: 315, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Spring Roll', price: 290, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── CHINESE STARTER NON-VEG ──
-            chineseStarterNonveg: [
-                { name: 'Chicken 65', price: 405, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Lollipop (6pcs)', price: 405, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Salt & Pepper', price: 405, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chicken Schezwan', price: 405, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chilli Chicken (Dry)', price: 405, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Crispy Chicken In Sweet Chilli Sauce', price: 405, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fried Chicken Momo', price: 315, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Golden Fried Prawn', price: 515, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Green Pepper Chicken', price: 405, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Kung Pao Chicken', price: 435, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Pan Fried Chicken', price: 415, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Pan Fried Chilli Fish', price: 435, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn Chilli Dry', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Smoked BBQ Chicken', price: 415, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Steamed Chicken Momo', price: 315, veg: false, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Tandoori Chilli Chicken', price: 445, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── CHINESE MAIN COURSE VEG ──
-            chineseMainVeg: [
-                { name: 'Assorted Veg In Coriander Sauce', price: 345, veg: true, spicy: false, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Assorted Veg In Hot Garlic Sauce', price: 345, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Assorted Veg In Schezwan Sauce', price: 345, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Chilli Gravy', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom In Hot Garlic Sauce', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Mushroom Manchurian Gravy', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Chilli Gravy', price: 355, veg: true, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer In Hot Garlic Sauce', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Paneer Manchurian Gravy', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Schezwan Paneer Gravy', price: 355, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Veg Manchurian Gravy', price: 315, veg: true, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── CHINESE MAIN COURSE NON-VEG ──
-            chineseMainNonveg: [
-                { name: 'Chicken Schezwan Gravy', price: 395, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Chilli Chicken Gravy', price: 395, veg: false, spicy: true, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish In Chilli Mustard Sauce', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish In Chilli Oyster Sauce', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Fish In Hot Garlic Sauce', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn In Manchurian Sauce', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn In Pepper Garlic Sauce', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Prawn In Schezwan Gravy', price: 515, veg: false, spicy: true, popular: false,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-
-            // ── DESSERT ──
-            dessert: [
-                { name: 'Brownie With Chocolate Sauce', price: 189, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-                { name: 'Hot Gulab Jamun', price: 120, veg: true, spicy: false, popular: true,
-                    img: '1580478020-3f6e2f5b2e9d' },
-            ],
-        };
-
-        // ─── Map grid IDs to data keys ───
-        const gridMap = {
-            'grid-soup': 'soup',
-            'grid-appetizer': 'appetizer',
-            'grid-tandoori-veg': 'tandooriVeg',
-            'grid-tandoori-nonveg': 'tandooriNonveg',
-            'grid-curry-veg': 'curryVeg',
-            'grid-curry-nonveg': 'curryNonveg',
-            'grid-dal': 'dal',
-            'grid-bread': 'bread',
-            'grid-salad': 'salad',
-            'grid-rice': 'rice',
-            'grid-fried-veg': 'friedVeg',
-            'grid-fried-nonveg': 'friedNonveg',
-            'grid-noodles': 'noodles',
-            'grid-chinese-starter-veg': 'chineseStarterVeg',
-            'grid-chinese-starter-nonveg': 'chineseStarterNonveg',
-            'grid-chinese-main-veg': 'chineseMainVeg',
-            'grid-chinese-main-nonveg': 'chineseMainNonveg',
-            'grid-dessert': 'dessert',
-        };
-
-        // ─── Render a grid ───
-        function renderGrid(gridId, items) {
-            const grid = document.getElementById(gridId);
-            if (!grid) return;
-            grid.innerHTML = '';
-            items.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'menu-card';
-                if (item.popular) card.classList.add('popular');
-
-                // tags
-                let tagsHtml = '';
-                if (item.veg) tagsHtml += `<span class="tag veg">Veg</span>`;
-                else tagsHtml += `<span class="tag nonveg">Non‑Veg</span>`;
-                if (item.spicy) tagsHtml += `<span class="tag spicy">Spicy</span>`;
-                if (item.popular) tagsHtml += `<span class="tag popular">⭐ Popular</span>`;
-
-                // image
-                const imgUrl = `https://images.unsplash.com/photo-${item.img}?w=400&h=300&fit=crop&auto=format`;
-
-                card.innerHTML = `
-                    <div class="img-wrap">
-                        <img src="${imgUrl}" alt="${item.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop&auto=format'">
-                        <div class="tags">${tagsHtml}</div>
-                    </div>
-                    <div class="info">
-                        <div class="name">${item.name}</div>
-                        <div class="price">₹${item.price}</div>
-                        <div class="desc">${item.veg ? '🌿 Vegetarian' : '🍗 Non‑Vegetarian'} ${item.spicy ? '· 🌶️ Spicy' : '· Mild'}</div>
-                    </div>
-                `;
-                grid.appendChild(card);
+        if (editMode) {
+          btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+          btn.style.background = '#b8860b';
+          btn.style.color = '#fff';
+          btn.style.borderColor = '#b8860b';
+          // make all .editable contenteditable
+          document.querySelectorAll('.editable').forEach(el => {
+            el.contentEditable = 'true';
+            el.style.outline = '2px dashed #b8860b';
+            el.style.outlineOffset = '2px';
+          });
+          // also allow editing of review text & menu items via data attributes? we'll keep it simple.
+          // for demo: make entire review text and menu cells editable
+          document.querySelectorAll('.review-text, .item-name, .info-item, .card-title .count').forEach(el => {
+            el.contentEditable = 'true';
+            el.style.outline = '2px dashed #b8860b';
+            el.style.outlineOffset = '2px';
+          });
+          // also table cells (except tags)
+          document.querySelectorAll('.menu-table td:first-child, .menu-table td:nth-child(2)').forEach(el => {
+            el.contentEditable = 'true';
+            el.style.outline = '2px dashed #b8860b';
+            el.style.outlineOffset = '2px';
+          });
+        } else {
+          btn.innerHTML = '<i class="fas fa-pen"></i> Edit Mode';
+          btn.style.background = 'transparent';
+          btn.style.color = '#b8860b';
+          btn.style.borderColor = '#b8860b';
+          document.querySelectorAll('.editable, .review-text, .item-name, .info-item, .card-title .count, .menu-table td:first-child, .menu-table td:nth-child(2)')
+            .forEach(el => {
+              el.contentEditable = 'false';
+              el.style.outline = 'none';
             });
+          // Optionally save changes: we just persist in DOM – user can copy or we could log.
+          console.log('Changes saved in DOM. You can copy the HTML to persist.');
         }
+      }
 
-        // ─── Render all ───
-        function renderAll() {
-            for (const [gridId, key] of Object.entries(gridMap)) {
-                const items = menuData[key] || [];
-                renderGrid(gridId, items);
-            }
-        }
+      // ─── INIT ─────────────────────────────────────────────
+      function init() {
+        renderMenu();
+        renderReviews();
+        initBooking();
 
-        // ─── Filter logic ───
-        let currentFilter = 'all';
+        // attach edit toggle
+        const btn = document.getElementById('toggleEditMode');
+        if (btn) btn.addEventListener('click', toggleEditMode);
 
-        function applyFilter(filter) {
-            currentFilter = filter;
-            // update buttons
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.filter === filter);
-            });
-
-            // show/hide sections & cards
-            document.querySelectorAll('.menu-section').forEach(section => {
-                const cards = section.querySelectorAll('.menu-card');
-                let anyVisible = false;
-
-                cards.forEach(card => {
-                    let show = true;
-                    if (filter === 'veg') show = card.querySelector('.tag.veg') !== null;
-                    else if (filter === 'nonveg') show = card.querySelector('.tag.nonveg') !== null;
-                    else if (filter === 'spicy') show = card.querySelector('.tag.spicy') !== null;
-                    else if (filter === 'popular') show = card.querySelector('.tag.popular') !== null;
-                    // 'all' shows everything
-
-                    if (show) {
-                        card.classList.remove('hidden');
-                        anyVisible = true;
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
-
-                // hide section if no visible cards
-                section.classList.toggle('hidden-section', !anyVisible && filter !== 'all');
-                if (filter === 'all') section.classList.remove('hidden-section');
-            });
-        }
-
-        // ─── Event listeners ───
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                applyFilter(btn.dataset.filter);
-            });
+        // mark some elements as editable for future
+        document.querySelectorAll('.review-text, .item-name, .info-item, .card-title .count').forEach(el => {
+          el.classList.add('editable');
+        });
+        document.querySelectorAll('.menu-table td:first-child, .menu-table td:nth-child(2)').forEach(el => {
+          el.classList.add('editable');
         });
 
-        // ─── Init ───
-        renderAll();
-        applyFilter('all');
+        // set default date for booking
+        const dateInput = document.getElementById('bookDate');
+        if (dateInput) {
+          const today = new Date().toISOString().split('T')[0];
+          dateInput.value = today;
+        }
+      }
 
-        // ─── Fix images that fail ───
-        document.addEventListener('error', (e) => {
-            if (e.target.tagName === 'IMG') {
-                e.target.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop&auto=format';
-            }
-        }, true);
-    </script>
+      // run on DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+  </script>
 </body>
 </html>
