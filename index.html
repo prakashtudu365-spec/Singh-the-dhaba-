@@ -1,725 +1,2654 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Singh Saab · Management Dashboard</title>
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0d0b">
+
+<title>The Singh Saab | Indian Dining</title>
+
+<style>
+:root{
+    --bg:#0d0d0b;
+    --card:#171714;
+    --card2:#1e1d18;
+    --text:#f5f0e5;
+    --muted:#aaa498;
+    --gold:#d0aa63;
+    --line:#38352b;
+    --green:#70ad73;
+    --red:#c86b5d;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            #30291c,
+            #0d0d0b 42%
+        );
+    color:var(--text);
+    font-family:Inter,system-ui,sans-serif;
+    line-height:1.55;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+.wrap{
+    width:min(1160px,92%);
+    margin:auto;
+}
+
+.serif{
+    font-family:Georgia,"Times New Roman",serif;
+}
+
+.gold{
+    color:var(--gold);
+}
+
+.muted{
+    color:var(--muted);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav{
+    position:fixed;
+    z-index:20;
+    top:0;
+    left:0;
+    right:0;
+    background:#0d0d0bcc;
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid #ffffff12;
+}
+
+.nav{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font:500 20px Georgia,serif;
+    letter-spacing:.12em;
+}
+
+.logo small{
+    display:block;
+    text-align:center;
+    font:700 8px Inter,sans-serif;
+    letter-spacing:.28em;
+    color:var(--gold);
+}
+
+.navlinks{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.navlinks a{
+    font-size:14px;
+    color:#d8d2c6;
+}
+
+.navlinks a:hover{
+    color:var(--gold);
+}
+
+.hamb{
+    display:none;
+    background:none;
+    border:0;
+    color:#fff;
+    font-size:24px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+    border:1px solid var(--gold);
+    background:var(--gold);
+    color:#16130d;
+    padding:12px 18px;
+    border-radius:999px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px #d0aa6325;
+}
+
+.btn.alt{
+    background:transparent;
+    color:var(--gold);
+}
+
+.btn.dark{
+    background:#24231e;
+    color:#eee;
+    border-color:#3b392f;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:760px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #080807dd,
+            #08080766,
+            #080807cc
+        ),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.hero .wrap{
+    padding-top:80px;
+}
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.27em;
+    font-size:11px;
+    font-weight:800;
+    color:var(--gold);
+}
+
+h1{
+    font:500 clamp(55px,9vw,105px)/.9 Georgia,serif;
+    margin:18px 0;
+    max-width:850px;
+}
+
+.hero p{
+    max-width:620px;
+    color:#d0cbc0;
+    font-size:17px;
+}
+
+.actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:28px;
+}
+
+.pills{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+
+.pill,
+.tag{
+    border:1px solid #ffffff18;
+    background:#0005;
+    padding:7px 11px;
+    border-radius:999px;
+    font-size:12px;
+    color:#ddd7ca;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-block:1px solid #ffffff14;
+}
+
+.stat{
+    text-align:center;
+    padding:25px;
+    border-right:1px solid #ffffff14;
+}
+
+.stat:last-child{
+    border:0;
+}
+
+.stat b{
+    display:block;
+    color:var(--gold);
+    font:500 30px Georgia;
+}
+
+.stat span{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:90px 0;
+}
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    align-items:end;
+    margin-bottom:32px;
+}
+
+.head h2{
+    font:500 clamp(36px,5vw,58px)/1 Georgia,serif;
+    margin:7px 0;
+}
+
+.head p{
+    max-width:560px;
+    color:var(--muted);
+}
+
+/* =========================
+   FAVORITES
+========================= */
+
+.grid4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.food{
+    background:linear-gradient(
+        145deg,
+        #1d1c17,
+        #12120f
+    );
+    border:1px solid #ffffff0e;
+    border-radius:22px;
+    overflow:hidden;
+}
+
+.foodimg{
+    height:190px;
+    background:center/cover;
+}
+
+.foodbody{
+    padding:17px;
+}
+
+.food h3{
+    font:500 21px Georgia;
+    margin:0 0 5px;
+}
+
+.price{
+    color:var(--gold);
+    font-weight:800;
+}
+
+.tags{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin:10px 0;
+}
+
+.tag{
+    background:#28261f;
+    border-color:#ffffff0a;
+    font-size:10px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.panel{
+    background:#12120f;
+    border:1px solid #ffffff10;
+    border-radius:28px;
+    padding:20px;
+}
+
+.filters{
+    display:flex;
+    gap:8px;
+    overflow:auto;
+    padding-bottom:17px;
+}
+
+.filter{
+    white-space:nowrap;
+    background:#1c1b17;
+    border:1px solid #36342d;
+    color:#ccc5b7;
+    border-radius:999px;
+    padding:9px 13px;
+    cursor:pointer;
+}
+
+.filter.on{
+    background:var(--gold);
+    color:#16130d;
+    border-color:var(--gold);
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+}
+
+.item{
+    display:flex;
+    gap:13px;
+    align-items:center;
+    background:#191915;
+    border:1px solid #ffffff09;
+    border-radius:18px;
+    padding:11px;
+}
+
+.thumb{
+    width:82px;
+    height:74px;
+    flex:none;
+    border-radius:13px;
+    background:center/cover;
+}
+
+.info{
+    flex:1;
+    min-width:0;
+}
+
+.item h4{
+    font:600 16px Georgia;
+    margin:0;
+}
+
+.item p{
+    font-size:12px;
+    color:var(--muted);
+    margin:3px 0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.add{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold);
+    cursor:pointer;
+    font-size:20px;
+}
+
+.add:hover{
+    background:var(--gold);
+    color:#111;
+}
+
+/* =========================
+   AI SECTION
+========================= */
+
+.aiGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.box{
+    background:
+        linear-gradient(
+            145deg,
+            #1d1c17,
+            #11110f
+        );
+    border:1px solid #ffffff10;
+    border-radius:28px;
+    padding:28px;
+}
+
+.chips{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+.chip{
+    border:1px solid #39362d;
+    background:#222119;
+    color:#ddd5c5;
+    padding:9px 12px;
+    border-radius:999px;
+    cursor:pointer;
+}
+
+.chip:hover{
+    border-color:var(--gold);
+}
+
+.reply{
+    padding:18px;
+    background:#10100e;
+    border:1px solid #ffffff0c;
+    border-radius:17px;
+    min-height:100px;
+    color:#d9d3c7;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviewGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.score{
+    font:500 80px/1 Georgia;
+    color:var(--gold);
+}
+
+.stars{
+    color:var(--gold);
+    letter-spacing:4px;
+}
+
+.review{
+    padding:17px 0;
+    border-bottom:1px solid #ffffff0e;
+}
+
+.review:last-child{
+    border:0;
+}
+
+.review p{
+    color:#c8c2b5;
+    margin:6px 0;
+}
+
+/* =========================
+   BOOKING
+========================= */
+
+.form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field label{
+    font-size:11px;
+    color:#aaa498;
+}
+
+.field input,
+.field select,
+.field textarea{
+    background:#10100e;
+    border:1px solid #37352e;
+    border-radius:13px;
+    padding:12px;
+    color:#eee;
+    outline:0;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+    border-color:var(--gold);
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.notice{
+    padding:12px 14px;
+    border-radius:13px;
+    background:#242118;
+    border:1px solid var(--line);
+    font-size:12px;
+    color:#d0c7b5;
+}
+
+/* =========================
+   LOCATION
+========================= */
+
+.locationGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.map{
+    min-height:310px;
+    border-radius:28px;
+    border:1px solid var(--line);
+    display:grid;
+    place-items:center;
+    text-align:center;
+    background:
+        linear-gradient(
+            135deg,
+            #29261e,
+            #12120f
+        );
+}
+
+.contact{
+    padding:18px;
+    background:#171713;
+    border:1px solid #ffffff0d;
+    border-radius:17px;
+    margin-bottom:10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    border-top:1px solid #ffffff12;
+    padding:45px 0 28px;
+    color:#aaa498;
+}
+
+.foot{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+}
+
+/* =========================
+   CART MODAL
+========================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:100;
+    align-items:flex-end;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalbox{
+    background:#181815;
+    border:1px solid var(--line);
+    border-radius:26px 26px 0 0;
+    width:min(650px,100%);
+    max-height:88vh;
+    overflow:auto;
+    padding:24px;
+    margin:auto 0 0;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid #ffffff0d;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+    z-index:200;
+    bottom:20px;
+    left:50%;
+    transform:translate(-50%,20px);
+    opacity:0;
+    background:var(--gold);
+    color:#17130b;
+    padding:11px 18px;
+    border-radius:999px;
+    font-weight:800;
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .navlinks{
+        display:none;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #f6f3ee;
-      color: #1e1a16;
-      padding: 24px;
+    .hamb{
+        display:block;
     }
 
-    /* ── container ── */
-    .dashboard {
-      max-width: 1400px;
-      margin: 0 auto;
+    .grid4{
+        grid-template-columns:1fr 1fr;
     }
 
-    /* ── header ── */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 32px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #e5ddd4;
-    }
-    .header-left h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #1e1a16;
-    }
-    .header-left h1 i {
-      color: #b8860b;
-      margin-right: 6px;
-    }
-    .header-left .sub {
-      font-size: 0.85rem;
-      color: #6b5f4e;
-      font-weight: 400;
-      margin-top: 2px;
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-    .header-right .badge {
-      background: #1e1a16;
-      color: #f6f3ee;
-      padding: 6px 18px;
-      border-radius: 40px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-    .header-right .badge i {
-      margin-right: 6px;
-    }
-    .header-right .edit-btn {
-      background: transparent;
-      border: 2px solid #b8860b;
-      color: #b8860b;
-      padding: 8px 20px;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .header-right .edit-btn:hover {
-      background: #b8860b;
-      color: #fff;
+    .stats{
+        grid-template-columns:1fr 1fr;
     }
 
-    /* ── grid layout ── */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
+    .stat:nth-child(2){
+        border-right:0;
     }
 
-    @media (max-width: 1024px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    .menu,
+    .aiGrid,
+    .reviewGrid,
+    .locationGrid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:560px){
+
+    .grid4{
+        grid-template-columns:1fr;
     }
 
-    /* ── cards ── */
-    .card {
-      background: #ffffff;
-      border-radius: 24px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-      padding: 24px 24px 28px;
-      transition: box-shadow 0.25s;
-      border: 1px solid #f0ebe5;
-    }
-    .card:hover {
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-    }
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #1e1a16;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.01em;
-    }
-    .card-title i {
-      color: #b8860b;
-      font-size: 1.2rem;
-    }
-    .card-title .count {
-      font-size: 0.7rem;
-      font-weight: 600;
-      background: #f0ebe5;
-      padding: 2px 12px;
-      border-radius: 40px;
-      color: #4d4237;
-      margin-left: auto;
+    .form{
+        grid-template-columns:1fr;
     }
 
-    /* ── menu table ── */
-    .menu-table-wrap {
-      overflow-x: auto;
-    }
-    .menu-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    .menu-table th {
-      text-align: left;
-      padding: 10px 6px 10px 0;
-      font-weight: 600;
-      color: #4d4237;
-      border-bottom: 2px solid #ede7e0;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .menu-table td {
-      padding: 10px 6px 10px 0;
-      border-bottom: 1px solid #f3eee8;
-      vertical-align: middle;
-    }
-    .menu-table tr:last-child td {
-      border-bottom: none;
-    }
-    .menu-table .item-name {
-      font-weight: 600;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.6rem;
-      font-weight: 700;
-      padding: 2px 12px;
-      border-radius: 40px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      margin-right: 4px;
-    }
-    .tag-spicy {
-      background: #fee9e7;
-      color: #b33a2e;
-    }
-    .tag-mild {
-      background: #e6f3e8;
-      color: #2a6e3b;
-    }
-    .tag-veg {
-      background: #e6f3e8;
-      color: #2a6e3b;
-    }
-    .tag-nonveg {
-      background: #fde8e6;
-      color: #b33a2e;
+    .full{
+        grid-column:auto;
     }
 
-    /* ── reviews ── */
-    .review-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 340px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .review-item {
-      background: #faf8f5;
-      border-radius: 16px;
-      padding: 14px 18px;
-      border-left: 4px solid #b8860b;
-    }
-    .review-item .review-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    .review-item .review-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .review-item .review-date {
-      font-size: 0.7rem;
-      color: #7a6e5a;
-    }
-    .review-item .review-stars {
-      color: #b8860b;
-      font-size: 0.8rem;
-      letter-spacing: 1px;
-    }
-    .review-item .review-text {
-      font-size: 0.85rem;
-      color: #2d2822;
-      line-height: 1.5;
-      margin-top: 2px;
+    .hero{
+        min-height:680px;
     }
 
-    /* ── booking form ── */
-    .booking-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 18px;
-    }
-    .booking-form .full-width {
-      grid-column: 1 / -1;
-    }
-    .booking-form label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #4d4237;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .booking-form input,
-    .booking-form select,
-    .booking-form textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid #e5ddd4;
-      border-radius: 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      background: #fcfaf8;
-      transition: 0.2s;
-      outline: none;
-    }
-    .booking-form input:focus,
-    .booking-form select:focus,
-    .booking-form textarea:focus {
-      border-color: #b8860b;
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.08);
-    }
-    .booking-form textarea {
-      resize: vertical;
-      min-height: 70px;
-    }
-    .booking-form .btn-submit {
-      background: #1e1a16;
-      color: #fff;
-      border: none;
-      padding: 14px 24px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      margin-top: 4px;
-    }
-    .booking-form .btn-submit:hover {
-      background: #b8860b;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.25);
+    .head{
+        display:block;
     }
 
-    /* ── restaurant info card ── */
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 24px;
-    }
-    .info-grid .info-item {
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 0;
-    }
-    .info-grid .info-item i {
-      color: #b8860b;
-      width: 20px;
-      text-align: center;
-    }
-    .info-grid .info-item strong {
-      font-weight: 600;
-      color: #1e1a16;
-      margin-right: 4px;
+    .menu{
+        grid-template-columns:1fr;
     }
 
-    /* ── responsive tweaks ── */
-    @media (max-width: 640px) {
-      .header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .header-right {
-        width: 100%;
-        flex-wrap: wrap;
-      }
-      .booking-form {
-        grid-template-columns: 1fr;
-      }
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-      .grid {
-        gap: 16px;
-      }
-      .card {
-        padding: 18px;
-      }
+    .logo{
+        font-size:16px;
     }
-
-    /* ── scrollbar ── */
-    .review-list::-webkit-scrollbar {
-      width: 4px;
-    }
-    .review-list::-webkit-scrollbar-track {
-      background: #f0ebe5;
-      border-radius: 10px;
-    }
-    .review-list::-webkit-scrollbar-thumb {
-      background: #b8860b;
-      border-radius: 10px;
-    }
-
-    /* ── footer note ── */
-    .footer-note {
-      text-align: center;
-      font-size: 0.75rem;
-      color: #7a6e5a;
-      margin-top: 28px;
-      border-top: 1px solid #e5ddd4;
-      padding-top: 20px;
-      letter-spacing: 0.3px;
-    }
-    .footer-note i {
-      color: #b8860b;
-    }
-
-    /* ── edit mode (future-proof) ── */
-    .editable {
-      transition: outline 0.2s;
-    }
-    .editable:hover {
-      outline: 2px dashed #b8860b;
-      outline-offset: 2px;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <div class="dashboard" id="app">
 
-    <!-- ═══ HEADER ═══ -->
-    <header class="header">
-      <div class="header-left">
-        <h1><i class="fas fa-utensils"></i> The Singh Saab</h1>
-        <div class="sub">Largest Fine-Dine · Jamshedpur · Multi-Cuisine</div>
-      </div>
-      <div class="header-right">
-        <span class="badge"><i class="fas fa-star"></i> 4.6 · 1K+ reviews</span>
-        <button class="edit-btn" id="toggleEditMode"><i class="fas fa-pen"></i> Edit Mode</button>
-      </div>
-    </header>
+<!-- =========================
+     NAVIGATION
+========================= -->
 
-    <!-- ═══ GRID: LEFT COLUMN ═══ -->
-    <div class="grid">
+<nav>
 
-      <!-- ─── CARD: MENU (Spicy / Non-Spicy) ─── -->
-      <div class="card">
-        <div class="card-title">
-          <i class="fas fa-fire"></i> Menu · Spicy &amp; Mild
-          <span class="count">12 items</span>
-        </div>
-        <div class="menu-table-wrap">
-          <table class="menu-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Heat</th>
-              </tr>
-            </thead>
-            <tbody id="menuBody">
-              <!-- populated by JS -->
-            </tbody>
-          </table>
-        </div>
-        <div style="margin-top:12px; font-size:0.7rem; color:#7a6e5a; display:flex; gap:16px; flex-wrap:wrap;">
-          <span><span class="tag tag-spicy">Spicy</span> bold flavours</span>
-          <span><span class="tag tag-mild">Mild</span> gentle &amp; aromatic</span>
-          <span><span class="tag tag-veg">Veg</span></span>
-          <span><span class="tag tag-nonveg">Non‑Veg</span></span>
-        </div>
-      </div>
+<div class="wrap nav">
 
-      <!-- ─── CARD: CUSTOMER REVIEWS ─── -->
-      <div class="card">
-        <div class="card-title">
-          <i class="fas fa-comment-dots"></i> Customer Reviews
-          <span class="count">8 reviews</span>
-        </div>
-        <div class="review-list" id="reviewList">
-          <!-- populated by JS -->
-        </div>
-      </div>
-    </div>
+<a href="#home" class="logo">
+THE SINGH SAAB
+<small>INDIAN DINING</small>
+</a>
 
-    <!-- ═══ GRID: BOTTOM ROW ═══ -->
-    <div class="grid">
+<div class="navlinks">
 
-      <!-- ─── CARD: TABLE BOOKING ─── -->
-      <div class="card">
-        <div class="card-title">
-          <i class="fas fa-calendar-check"></i> Table Booking
-          <span class="count">Reserve now</span>
-        </div>
-        <form class="booking-form" id="bookingForm">
-          <div>
-            <label for="bookName">Full name</label>
-            <input type="text" id="bookName" placeholder="e.g. Aman Singh" required />
-          </div>
-          <div>
-            <label for="bookPhone">Phone</label>
-            <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
-          </div>
-          <div>
-            <label for="bookDate">Date</label>
-            <input type="date" id="bookDate" required />
-          </div>
-          <div>
-            <label for="bookTime">Time</label>
-            <input type="time" id="bookTime" required />
-          </div>
-          <div>
-            <label for="bookGuests">Guests</label>
-            <select id="bookGuests">
-              <option value="1">1 person</option>
-              <option value="2" selected>2 people</option>
-              <option value="3">3 people</option>
-              <option value="4">4 people</option>
-              <option value="5">5 people</option>
-              <option value="6">6+ people</option>
-            </select>
-          </div>
-          <div>
-            <label for="bookOccasion">Occasion</label>
-            <select id="bookOccasion">
-              <option value="dinner">Dinner</option>
-              <option value="lunch">Lunch</option>
-              <option value="celebration">Celebration</option>
-              <option value="business">Business meeting</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="full-width">
-            <label for="bookNote">Special requests</label>
-            <textarea id="bookNote" placeholder="e.g. window seat, birthday cake..."></textarea>
-          </div>
-          <div class="full-width">
-            <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> Confirm Booking</button>
-          </div>
-        </form>
-        <div id="bookingMessage" style="margin-top:12px; font-size:0.9rem; font-weight:600; color:#2a6e3b; display:none;"></div>
-      </div>
+<a href="#menu">Menu</a>
 
-      <!-- ─── CARD: RESTAURANT INFO ─── -->
-      <div class="card">
-        <div class="card-title">
-          <i class="fas fa-store-alt"></i> About
-          <span class="count">📍 Dimna Road</span>
-        </div>
-        <div class="info-grid">
-          <div class="info-item"><i class="fas fa-map-pin"></i> <strong>Address</strong> Dimna Road, Opposite Yuvraj Enclave, Mango, Jamshedpur</div>
-          <div class="info-item"><i class="fas fa-phone-alt"></i> <strong>Reservations</strong> <a href="tel:+919418814444" style="color:#1e1a16; text-decoration:none;">+91 94188 14444</a></div>
-          <div class="info-item"><i class="fas fa-clock"></i> <strong>Hours</strong> 11:00 AM – 11:00 PM (daily)</div>
-          <div class="info-item"><i class="fas fa-tag"></i> <strong>Price</strong> ₹1,000 for two (approx.)</div>
-          <div class="info-item"><i class="fas fa-utensil-spoon"></i> <strong>Cuisine</strong> North Indian · Indo‑Chinese · Mughlai · Seafood</div>
-          <div class="info-item"><i class="fas fa-chair"></i> <strong>Seating</strong> 8+ options · Indoor &amp; Outdoor · Private dining</div>
-          <div class="info-item" style="grid-column:1/-1;"><i class="fas fa-star"></i> <strong>Rating</strong> 4.6 · 1,000+ Google reviews</div>
-        </div>
-      </div>
-    </div>
+<a href="#favorites">
+Favorites
+</a>
 
-    <!-- ═══ FOOTER ═══ -->
-    <div class="footer-note">
-      <i class="fas fa-edit"></i> This dashboard is fully editable. Click <strong>Edit Mode</strong> to modify menu, reviews, or info directly on the page.
-    </div>
-  </div>
+<a href="#reviews">
+Reviews
+</a>
 
-  <script>
-    (function() {
-      'use strict';
+<a href="#about">
+About
+</a>
 
-      // ─── DATA ────────────────────────────────────────────────
-      const menuData = [
-        { name: 'Butter Chicken', category: 'Non-Veg', heat: 'Spicy' },
-        { name: 'Paneer Tikka Masala', category: 'Veg', heat: 'Spicy' },
-        { name: 'Dal Makhani', category: 'Veg', heat: 'Mild' },
-        { name: 'Chicken Biryani', category: 'Non-Veg', heat: 'Spicy' },
-        { name: 'Fish Tikka Ajwani', category: 'Non-Veg', heat: 'Spicy' },
-        { name: 'Kadhai Paneer', category: 'Veg', heat: 'Spicy' },
-        { name: 'Malai Kofta', category: 'Veg', heat: 'Mild' },
-        { name: 'Mutton Rogan Josh', category: 'Non-Veg', heat: 'Spicy' },
-        { name: 'Garlic Naan', category: 'Veg', heat: 'Mild' },
-        { name: 'Veg Platter', category: 'Veg', heat: 'Mild' },
-        { name: 'Chicken Lollipop', category: 'Non-Veg', heat: 'Spicy' },
-        { name: 'Gulab Jamun', category: 'Veg', heat: 'Mild' },
-      ];
+<a href="#booking" class="btn">
+Book a Table
+</a>
 
-      const reviewsData = [
-        { name: 'Rajul Srivastava', date: '6 months ago', stars: 2, text: 'Worst food ever. Very disappointing experience.' },
-        { name: 'Ragini', date: '6 months ago', stars: 4, text: 'The food was good and tasty but there was no salad n refreshment sachet in it.' },
-        { name: 'Tajinder Singh', date: '6 months ago', stars: 5, text: 'Singh shab is the best Chinese, Mughlai, Sichuan restaurant in town!' },
-        { name: 'Amit Kumar', date: '3 months ago', stars: 4, text: 'Great ambience and service. Food quality is top-notch. Will visit again.' },
-        { name: 'Priya Sharma', date: '2 months ago', stars: 5, text: 'Loved the butter chicken and the vibe. Perfect for family dinners.' },
-        { name: 'Vikram Patel', date: '1 month ago', stars: 3, text: 'Food was good but service was a bit slow. Still a nice place.' },
-        { name: 'Sneha Reddy', date: '2 weeks ago', stars: 5, text: 'The best fine dining experience in Jamshedpur. Highly recommend!' },
-        { name: 'Deepak Singh', date: '1 week ago', stars: 4, text: 'Authentic flavours and beautiful presentation. A must-visit.' },
-      ];
+</div>
 
-      // ─── RENDER MENU ──────────────────────────────────────
-      function renderMenu() {
-        const tbody = document.getElementById('menuBody');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-        menuData.forEach(item => {
-          const heatTag = item.heat === 'Spicy' ? '<span class="tag tag-spicy">Spicy</span>' :
-            '<span class="tag tag-mild">Mild</span>';
-          const catTag = item.category === 'Veg' ? '<span class="tag tag-veg">Veg</span>' :
-            '<span class="tag tag-nonveg">Non‑Veg</span>';
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td class="item-name">${item.name}</td>
-            <td>${catTag}</td>
-            <td>${heatTag}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
+<button class="hamb" onclick="mobile()">
+☰
+</button>
 
-      // ─── RENDER REVIEWS ──────────────────────────────────
-      function renderReviews() {
-        const container = document.getElementById('reviewList');
-        if (!container) return;
-        container.innerHTML = '';
-        reviewsData.forEach(r => {
-          const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
-          const div = document.createElement('div');
-          div.className = 'review-item';
-          div.innerHTML = `
-            <div class="review-header">
-              <span class="review-name">${r.name}</span>
-              <span class="review-date">${r.date}</span>
-            </div>
-            <div class="review-stars">${stars}</div>
-            <div class="review-text">${r.text}</div>
-          `;
-          container.appendChild(div);
-        });
-      }
+</div>
 
-      // ─── BOOKING FORM ────────────────────────────────────
-      function initBooking() {
-        const form = document.getElementById('bookingForm');
-        const msg = document.getElementById('bookingMessage');
-        if (!form || !msg) return;
+</nav>
 
-        form.addEventListener('submit', function(e) {
-          e.preventDefault();
-          const name = document.getElementById('bookName').value.trim();
-          const phone = document.getElementById('bookPhone').value.trim();
-          const date = document.getElementById('bookDate').value;
-          const time = document.getElementById('bookTime').value;
-          const guests = document.getElementById('bookGuests').value;
-          const occasion = document.getElementById('bookOccasion').value;
-          const note = document.getElementById('bookNote').value.trim();
 
-          if (!name || !phone || !date || !time) {
-            msg.style.display = 'block';
-            msg.style.color = '#b33a2e';
-            msg.textContent = '⚠️ Please fill in all required fields.';
-            return;
-          }
+<!-- =========================
+     HERO
+========================= -->
 
-          // simple success
-          msg.style.display = 'block';
-          msg.style.color = '#2a6e3b';
-          msg.innerHTML =
-            `✅ Booking confirmed for <strong>${name}</strong> on ${date} at ${time} for ${guests} guest(s). We\'ll call you at ${phone}.`;
-          form.reset();
+<header class="hero" id="home">
 
-          // auto-hide after 8s
-          setTimeout(() => {
-            msg.style.display = 'none';
-          }, 8000);
-        });
-      }
+<div class="wrap">
 
-      // ─── EDIT MODE (contenteditable) ──────────────────
-      let editMode = false;
+<div class="eyebrow">
+North Indian • Mughlai • Indo-Chinese
+</div>
 
-      function toggleEditMode() {
-        editMode = !editMode;
-        const btn = document.getElementById('toggleEditMode');
-        const allEditable = document.querySelectorAll('.editable');
+<h1>
+A royal table.
+<br>
 
-        if (editMode) {
-          btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
-          btn.style.background = '#b8860b';
-          btn.style.color = '#fff';
-          btn.style.borderColor = '#b8860b';
-          // make all .editable contenteditable
-          document.querySelectorAll('.editable').forEach(el => {
-            el.contentEditable = 'true';
-            el.style.outline = '2px dashed #b8860b';
-            el.style.outlineOffset = '2px';
-          });
-          // also allow editing of review text & menu items via data attributes? we'll keep it simple.
-          // for demo: make entire review text and menu cells editable
-          document.querySelectorAll('.review-text, .item-name, .info-item, .card-title .count').forEach(el => {
-            el.contentEditable = 'true';
-            el.style.outline = '2px dashed #b8860b';
-            el.style.outlineOffset = '2px';
-          });
-          // also table cells (except tags)
-          document.querySelectorAll('.menu-table td:first-child, .menu-table td:nth-child(2)').forEach(el => {
-            el.contentEditable = 'true';
-            el.style.outline = '2px dashed #b8860b';
-            el.style.outlineOffset = '2px';
-          });
-        } else {
-          btn.innerHTML = '<i class="fas fa-pen"></i> Edit Mode';
-          btn.style.background = 'transparent';
-          btn.style.color = '#b8860b';
-          btn.style.borderColor = '#b8860b';
-          document.querySelectorAll('.editable, .review-text, .item-name, .info-item, .card-title .count, .menu-table td:first-child, .menu-table td:nth-child(2)')
-            .forEach(el => {
-              el.contentEditable = 'false';
-              el.style.outline = 'none';
-            });
-          // Optionally save changes: we just persist in DOM – user can copy or we could log.
-          console.log('Changes saved in DOM. You can copy the HTML to persist.');
-        }
-      }
+<span class="gold">
+A familiar taste.
+</span>
 
-      // ─── INIT ─────────────────────────────────────────────
-      function init() {
-        renderMenu();
-        renderReviews();
-        initBooking();
+</h1>
 
-        // attach edit toggle
-        const btn = document.getElementById('toggleEditMode');
-        if (btn) btn.addEventListener('click', toggleEditMode);
+<p>
+Welcome to The Singh Saab — a premium dining experience built around generous Indian flavours, tandoor favourites, biryani, kebabs and Indo-Chinese classics.
+</p>
 
-        // mark some elements as editable for future
-        document.querySelectorAll('.review-text, .item-name, .info-item, .card-title .count').forEach(el => {
-          el.classList.add('editable');
-        });
-        document.querySelectorAll('.menu-table td:first-child, .menu-table td:nth-child(2)').forEach(el => {
-          el.classList.add('editable');
-        });
+<div class="actions">
 
-        // set default date for booking
-        const dateInput = document.getElementById('bookDate');
-        if (dateInput) {
-          const today = new Date().toISOString().split('T')[0];
-          dateInput.value = today;
-        }
-      }
+<a class="btn" href="#menu">
+Explore Menu
+</a>
 
-      // run on DOM ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+<a class="btn alt" href="#booking">
+Reserve a Table
+</a>
 
-    })();
-  </script>
+</div>
+
+<div class="pills">
+
+<span class="pill">
+★ 4.6 / 5 online*
+</span>
+
+<span class="pill">
+1,200+ reviews*
+</span>
+
+<span class="pill">
+Indoor & outdoor seating
+</span>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<div class="wrap stats">
+
+<div class="stat">
+<b>4.6★</b>
+<span>Online rating*</span>
+</div>
+
+<div class="stat">
+<b>1,200+</b>
+<span>Reviews*</span>
+</div>
+
+<div class="stat">
+<b>11–11</b>
+<span>Listed hours*</span>
+</div>
+
+<div class="stat">
+<b>₹₹</b>
+<span>Dining</span>
+</div>
+
+</div>
+
+
+<!-- =========================
+     FAVORITES
+========================= -->
+
+<section id="favorites">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="eyebrow">
+Start here
+</div>
+
+<h2>
+Customer Favorites
+</h2>
+
+</div>
+
+<p>
+Popular dishes are highlighted so first-time guests can make a faster choice.
+Once connected to the restaurant database, this section can become live and data-driven.
+</p>
+
+</div>
+
+<div class="grid4" id="fav"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<section id="menu">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="eyebrow">
+From the kitchen
+</div>
+
+<h2>
+Our Menu
+</h2>
+
+</div>
+
+<p>
+Filter the menu by dietary preference, spice level or popularity.
+The order buttons are ready to connect to the future QR-table ordering backend.
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div class="filters" id="filters"></div>
+
+<div class="menu" id="menuList"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     AI ASSISTANT
+========================= -->
+
+<section>
+
+<div class="wrap">
+
+<div class="aiGrid">
+
+
+<div class="box">
+
+<div class="eyebrow">
+Singh Saab Assistant
+</div>
+
+<h2 class="serif">
+What are you craving?
+</h2>
+
+<p class="muted">
+The future AI should read the restaurant's menu database rather than invent dishes or prices.
+</p>
+
+<div class="chips">
+
+<button class="chip"
+onclick="ai('veg')">
+🌱 Vegetarian
+</button>
+
+<button class="chip"
+onclick="ai('spicy')">
+🌶 Spicy
+</button>
+
+<button class="chip"
+onclick="ai('chicken')">
+🍗 Chicken
+</button>
+
+<button class="chip"
+onclick="ai('cheap')">
+₹ Under 300
+</button>
+
+</div>
+
+<div class="reply" id="reply">
+
+Choose a preference and I'll recommend a dish.
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<div class="eyebrow">
+QR Ordering Architecture
+</div>
+
+<h2 class="serif">
+Your table. Your order.
+</h2>
+
+<p class="muted">
+
+Permanent QR →
+
+Temporary table session →
+
+Menu →
+
+AI guide →
+
+Cart →
+
+Kitchen →
+
+Payment →
+
+Reward
+
+</p>
+
+<div class="notice">
+
+This is currently a frontend prototype.
+Real payment, kitchen routing, customer accounts and reservations require a backend.
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="openCart()">
+
+View Cart
+
+<span id="count">
+0
+</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     REVIEWS
+========================= -->
+
+<section id="reviews">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="eyebrow">
+Guest experiences
+</div>
+
+<h2>
+Reviews
+</h2>
+
+</div>
+
+<p>
+Exact customer quotes should be connected to a verified source before production.
+</p>
+
+</div>
+
+
+<div class="reviewGrid">
+
+
+<div class="box">
+
+<div class="score">
+4.6
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<p class="muted">
+
+Current public listing rating.
+Ratings can differ between platforms.
+
+</p>
+
+<a
+class="btn alt"
+target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=The%20Singh%20Saab%20Mango%20Jamshedpur">
+
+Open Google Maps
+
+</a>
+
+</div>
+
+
+<div class="box">
+
+<div class="review">
+
+<b>
+Guest experience
+</b>
+
+<p>
+Good food, Indian favourites and a broad Indo-Chinese selection.
+</p>
+
+</div>
+
+
+<div class="review">
+
+<b>
+Guest experience
+</b>
+
+<p>
+A useful choice for family meals and group dining.
+</p>
+
+</div>
+
+
+<div class="review">
+
+<b>
+Production note
+</b>
+
+<p>
+Replace demo text with verified customer reviews before launch.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TABLE BOOKING
+========================= -->
+
+<section id="booking">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="eyebrow">
+Your table awaits
+</div>
+
+<h2>
+Book a Table
+</h2>
+
+</div>
+
+<p>
+This is a frontend reservation form.
+Connect it to your backend, WhatsApp or booking provider to make confirmations real.
+</p>
+
+</div>
+
+
+<div class="box">
+
+<form
+class="form"
+onsubmit="book(event)"
+>
+
+
+<div class="field">
+
+<label>
+NAME
+</label>
+
+<input
+id="name"
+required
+placeholder="Your name"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+PHONE
+</label>
+
+<input
+id="phone"
+required
+placeholder="+91"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+DATE
+</label>
+
+<input
+id="date"
+type="date"
+required
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+TIME
+</label>
+
+<select
+id="time"
+required
+>
+
+<option value="">
+Select time
+</option>
+
+<option>
+12:00 PM
+</option>
+
+<option>
+1:00 PM
+</option>
+
+<option>
+2:00 PM
+</option>
+
+<option>
+7:00 PM
+</option>
+
+<option>
+8:00 PM
+</option>
+
+<option>
+9:00 PM
+</option>
+
+<option>
+10:00 PM
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+GUESTS
+</label>
+
+<select>
+
+<option>
+2
+</option>
+
+<option>
+3
+</option>
+
+<option>
+4
+</option>
+
+<option>
+5
+</option>
+
+<option>
+6
+</option>
+
+<option>
+7+
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+OCCASION
+</label>
+
+<select>
+
+<option>
+None
+</option>
+
+<option>
+Birthday
+</option>
+
+<option>
+Anniversary
+</option>
+
+<option>
+Family dinner
+</option>
+
+<option>
+Business meal
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field full">
+
+<label>
+SPECIAL REQUEST
+</label>
+
+<textarea
+rows="3"
+placeholder="Optional"
+></textarea>
+
+</div>
+
+
+<div class="notice full">
+
+Submitting this form sends a reservation request.
+It is not a confirmed booking until the restaurant confirms availability.
+
+</div>
+
+
+<button class="btn full">
+
+Request Reservation
+
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LOCATION
+========================= -->
+
+<section id="about">
+
+<div class="wrap">
+
+<div class="head">
+
+<div>
+
+<div class="eyebrow">
+Find us
+</div>
+
+<h2>
+Made for gathering.
+</h2>
+
+</div>
+
+<p>
+
+Designed as the public website today,
+but structured to become the front end of the future QR ordering platform.
+
+</p>
+
+</div>
+
+
+<div class="locationGrid">
+
+
+<div class="map">
+
+<div>
+
+<div style="font-size:55px">
+⌖
+</div>
+
+<h3 class="serif">
+Mango, Jamshedpur
+</h3>
+
+<p class="muted">
+
+Dimna Road • near Old Check Post • Adarsh Nagar / Baglagora
+
+</p>
+
+<a
+class="btn"
+target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=The%20Singh%20Saab%20Mango%20Jamshedpur"
+>
+
+Get Directions
+
+</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+
+<div class="contact">
+
+<b>
+📍 Address
+</b>
+
+<br>
+
+<span class="muted">
+
+Dimna Road, near Old Check Post,
+Adarsh Nagar, Baglagora,
+Mango, Jamshedpur — 831012
+
+</span>
+
+</div>
+
+
+<div class="contact">
+
+<b>
+☎ Phone*
+</b>
+
+<br>
+
+<span class="muted">
++91 94188 14444
+</span>
+
+</div>
+
+
+<div class="contact">
+
+<b>
+🕚 Listed hours*
+</b>
+
+<br>
+
+<span class="muted">
+Approximately 11:00 AM – 11:00 PM
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="wrap foot">
+
+<div>
+
+<div class="logo">
+
+THE SINGH SAAB
+
+<small>
+INDIAN DINING
+</small>
+
+</div>
+
+<p>
+Premium restaurant website prototype.
+</p>
+
+</div>
+
+
+<div>
+
+<a href="#menu">
+Menu
+</a>
+
+&nbsp; · &nbsp;
+
+<a href="#reviews">
+Reviews
+</a>
+
+&nbsp; · &nbsp;
+
+<a href="#booking">
+Book
+</a>
+
+</div>
+
+</div>
+
+
+<div
+class="wrap"
+style="margin-top:30px;font-size:11px"
+>
+
+*Public listing details should be rechecked with the restaurant before production launch.
+
+</div>
+
+</footer>
+
+
+<!-- =========================
+     CART
+========================= -->
+
+<div
+class="modal"
+id="modal"
+onclick="if(event.target===this)closeCart()"
+>
+
+<div class="modalbox">
+
+<div
+style="display:flex;justify-content:space-between"
+>
+
+<h2 class="serif">
+Your Order
+</h2>
+
+<button
+onclick="closeCart()"
+style="background:none;border:0;color:#aaa;font-size:25px"
+>
+×
+</button>
+
+</div>
+
+
+<div id="cart"></div>
+
+
+<div
+style="
+display:flex;
+justify-content:space-between;
+font-size:20px;
+font-weight:800;
+padding:18px 0;
+"
+>
+
+<span>
+Total
+</span>
+
+<span id="total">
+₹0
+</span>
+
+</div>
+
+
+<select
+id="pay"
+style="
+width:100%;
+background:#10100e;
+color:#eee;
+border:1px solid #37352e;
+padding:13px;
+border-radius:13px;
+"
+>
+
+<option>
+Pay at restaurant
+</option>
+
+<option>
+UPI
+</option>
+
+<option>
+Card
+</option>
+
+</select>
+
+<br>
+<br>
+
+<button
+class="btn"
+style="width:100%"
+onclick="order()"
+>
+
+Place Order
+
+</button>
+
+</div>
+
+</div>
+
+
+<div
+class="toast"
+id="toast"
+></div>
+
+
+<script>
+
+/* =========================
+   FOOD IMAGES
+========================= */
+
+const I = {
+
+paneer:
+"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+
+chicken:
+"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+
+biryani:
+"https://images.unsplash.com/photo-1563379091339-03246963d51a?auto=format&fit=crop&w=700&q=80",
+
+naan:
+"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+
+rice:
+"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80",
+
+kebab:
+"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80",
+
+soup:
+"https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80",
+
+dessert:
+"https://images.unsplash.com/photo-1606313564200-e75d5e30476b?auto=format&fit=crop&w=700&q=80"
+
+};
+
+
+/* =========================
+   MENU DATABASE
+========================= */
+
+const M = [
+
+[
+"Paneer Lababdar",
+365,
+"Indian Curry Veg",
+1,
+0,
+1,
+"paneer"
+],
+
+[
+"Paneer Butter Masala",
+355,
+"Indian Curry Veg",
+1,
+0,
+1,
+"paneer"
+],
+
+[
+"Paneer Tikka",
+330,
+"Tandoori Veg",
+1,
+1,
+1,
+"paneer"
+],
+
+[
+"Kadhai Paneer",
+355,
+"Indian Curry Veg",
+1,
+1,
+0,
+"paneer"
+],
+
+[
+"Dal Makhani",
+269,
+"Dal",
+1,
+0,
+1,
+"rice"
+],
+
+[
+"Hara Bhara Kebab",
+300,
+"Tandoori Veg",
+1,
+0,
+0,
+"kebab"
+],
+
+[
+"Veg Platter",
+499,
+"Tandoori Veg",
+1,
+1,
+0,
+"kebab"
+],
+
+[
+"Chicken Dehati",
+280,
+"Indian Curry Non-veg",
+0,
+1,
+1,
+"chicken"
+],
+
+[
+"Chicken Butter Masala",
+299,
+"Indian Curry Non-veg",
+0,
+0,
+1,
+"chicken"
+],
+
+[
+"Chicken Tikka",
+430,
+"Tandoori Non-veg",
+0,
+1,
+0,
+"chicken"
+],
+
+[
+"Chicken Malai Tikka",
+440,
+"Tandoori Non-veg",
+0,
+0,
+0,
+"chicken"
+],
+
+[
+"Tandoori Murgh",
+335,
+"Tandoori Non-veg",
+0,
+1,
+0,
+"chicken"
+],
+
+[
+"Chicken Biryani",
+399,
+"Rice / Basmati",
+0,
+1,
+1,
+"biryani"
+],
+
+[
+"Mutton Biryani",
+510,
+"Rice / Basmati",
+0,
+1,
+0,
+"biryani"
+],
+
+[
+"Veg Biryani",
+315,
+"Rice / Basmati",
+1,
+1,
+0,
+"biryani"
+],
+
+[
+"Chicken Fried Rice",
+320,
+"Fried Veg",
+0,
+0,
+1,
+"rice"
+],
+
+[
+"Veg Hakka Noodles",
+295,
+"Noodles & Chopsuey",
+1,
+1,
+1,
+"rice"
+],
+
+[
+"Masala Kulcha",
+95,
+"Indian Bread",
+1,
+1,
+1,
+"naan"
+],
+
+[
+"Garlic Naan",
+95,
+"Indian Bread",
+1,
+0,
+0,
+"naan"
+],
+
+[
+"Butter Naan",
+85,
+"Indian Bread",
+1,
+0,
+0,
+"naan"
+],
+
+[
+"Hot & Sour Soup (Veg)",
+149,
+"Soup",
+1,
+1,
+1,
+"soup"
+],
+
+[
+"Hot & Sour Soup (Non-Veg)",
+169,
+"Soup",
+0,
+1,
+0,
+"soup"
+],
+
+[
+"Sweet Corn Soup (Veg)",
+149,
+"Soup",
+1,
+0,
+0,
+"soup"
+],
+
+[
+"Chicken 65",
+405,
+"Chinese Starter Non-veg",
+0,
+1,
+0,
+"chicken"
+],
+
+[
+"Chilli Chicken (Dry)",
+405,
+"Chinese Starter Non-veg",
+0,
+1,
+0,
+"chicken"
+],
+
+[
+"Paneer Chilli (Dry)",
+355,
+"Chinese Starter Veg",
+1,
+1,
+0,
+"paneer"
+],
+
+[
+"Veg Manchurian (Dry)",
+315,
+"Chinese Starter Veg",
+1,
+1,
+0,
+"paneer"
+],
+
+[
+"Brownie With Chocolate Sauce",
+189,
+"Dessert",
+1,
+0,
+0,
+"dessert"
+],
+
+[
+"Hot Gulab Jamun",
+120,
+"Dessert",
+1,
+0,
+0,
+"dessert"
+]
+
+];
+
+
+let active = "All";
+
+let C = [];
+
+
+/* =========================
+   HELPERS
+========================= */
+
+const money = n =>
+"₹" + n.toLocaleString("en-IN");
+
+
+/* =========================
+   FILTERS
+========================= */
+
+const filters = [
+
+"All",
+"Popular",
+"Vegetarian",
+"Non-Vegetarian",
+"Spicy",
+"Non-Spicy",
+"Soup",
+"Tandoori Veg",
+"Tandoori Non-veg",
+"Indian Curry Veg",
+"Indian Curry Non-veg",
+"Dal",
+"Indian Bread",
+"Rice / Basmati",
+"Fried Veg",
+"Noodles & Chopsuey",
+"Chinese Starter Veg",
+"Chinese Starter Non-veg",
+"Dessert"
+
+];
+
+
+/* =========================
+   DRAW MENU
+========================= */
+
+function draw(){
+
+document.querySelector("#filters").innerHTML =
+
+filters.map(x => `
+
+<button
+class="filter ${active === x ? "on" : ""}"
+onclick="setF('${x}')"
+>
+
+${x}
+
+</button>
+
+`).join("");
+
+
+let a = M.filter(x =>
+
+active === "All"
+? true
+
+: active === "Popular"
+? x[5]
+
+: active === "Vegetarian"
+? x[3]
+
+: active === "Non-Vegetarian"
+? !x[3]
+
+: active === "Spicy"
+? x[4]
+
+: active === "Non-Spicy"
+? !x[4]
+
+: x[2] === active
+
+);
+
+
+document.querySelector("#menuList").innerHTML =
+
+a.map(x => item(x)).join("");
+
+
+/* FAVORITES */
+
+document.querySelector("#fav").innerHTML =
+
+M
+.filter(x => x[5])
+.slice(0,4)
+.map(x => `
+
+<article class="food">
+
+<div
+class="foodimg"
+style="background-image:url('${I[x[6]]}')"
+></div>
+
+<div class="foodbody">
+
+<h3>
+${x[0]}
+</h3>
+
+<div class="tags">
+
+<span class="tag">
+${x[3] ? "Vegetarian" : "Non-Veg"}
+</span>
+
+<span class="tag">
+★ Popular
+</span>
+
+</div>
+
+<div class="price">
+${money(x[1])}
+</div>
+
+<button
+class="btn dark"
+style="margin-top:12px;width:100%"
+onclick="add(${M.indexOf(x)})"
+>
+
+Add to order
+
+</button>
+
+</div>
+
+</article>
+
+`).join("");
+
+}
+
+
+/* =========================
+   MENU ITEM
+========================= */
+
+function item(x){
+
+return `
+
+<article
+class="item"
+style="border-left:3px solid ${x[3] ? "#70ad73" : "#c86b5d"}"
+>
+
+<div
+class="thumb"
+style="background-image:url('${I[x[6]]}')"
+></div>
+
+
+<div class="info">
+
+<h4>
+${x[0]}
+</h4>
+
+<p>
+${x[2]}
+</p>
+
+<div class="tags">
+
+<span class="tag">
+${x[3] ? "Vegetarian" : "Non-Veg"}
+</span>
+
+${x[4] ?
+
+'<span class="tag">🌶 Spicy</span>'
+
+: ""}
+
+${x[5] ?
+
+'<span class="tag">★ Popular</span>'
+
+: ""}
+
+</div>
+
+</div>
+
+
+<b class="price">
+${money(x[1])}
+</b>
+
+
+<button
+class="add"
+onclick="add(${M.indexOf(x)})"
+>
+
++
+
+</button>
+
+</article>
+
+`;
+
+}
+
+
+/* =========================
+   FILTER
+========================= */
+
+function setF(x){
+
+active = x;
+
+draw();
+
+}
+
+
+/* =========================
+   CART
+========================= */
+
+function add(i){
+
+let x = M[i];
+
+let f = C.find(
+y => y[0] === x[0]
+);
+
+if(f){
+
+f[7]++;
+
+}else{
+
+C.push([
+...x,
+1
+]);
+
+}
+
+update();
+
+toast(
+x[0] + " added"
+);
+
+}
+
+
+function update(){
+
+document.querySelector("#count").textContent =
+
+C.reduce(
+(a,x) => a + x[7],
+0
+);
+
+
+document.querySelector("#cart").innerHTML =
+
+C.length
+
+?
+
+C.map((x,i) => `
+
+<div class="row">
+
+<span>
+
+<b>
+${x[0]}
+</b>
+
+<br>
+
+<small>
+${x[7]} × ${money(x[1])}
+</small>
+
+</span>
+
+
+<span>
+
+<button
+class="add"
+onclick="qty(${i},-1)"
+>
+−
+</button>
+
+<button
+class="add"
+onclick="qty(${i},1)"
+>
++
+</button>
+
+</span>
+
+</div>
+
+`).join("")
+
+:
+
+"<p class='muted'>Your cart is empty.</p>";
+
+
+document.querySelector("#total").textContent =
+
+money(
+
+C.reduce(
+(a,x) => a + x[1] * x[7],
+0
+)
+
+);
+
+}
+
+
+function qty(i,n){
+
+C[i][7] += n;
+
+if(C[i][7] <= 0){
+
+C.splice(i,1);
+
+}
+
+update();
+
+}
+
+
+function openCart(){
+
+document
+.querySelector("#modal")
+.classList
+.add("show");
+
+update();
+
+}
+
+
+function closeCart(){
+
+document
+.querySelector("#modal")
+.classList
+.remove("show");
+
+}
+
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+function order(){
+
+if(!C.length){
+
+toast("Your cart is empty");
+
+return;
+
+}
+
+
+let table =
+
+new URLSearchParams(
+location.search
+).get("table")
+
+|| "Online";
+
+
+toast(
+"Demo order created for Table " + table
+);
+
+
+C = [];
+
+update();
+
+closeCart();
+
+}
+
+
+/* =========================
+   AI RECOMMENDATION
+========================= */
+
+function ai(k){
+
+let p;
+
+if(k === "veg"){
+
+p = M.filter(
+x => x[3]
+);
+
+}
+
+else if(k === "spicy"){
+
+p = M.filter(
+x => x[4]
+);
+
+}
+
+else if(k === "chicken"){
+
+p = M.filter(
+x =>
+x[0]
+.toLowerCase()
+.includes("chicken")
+);
+
+}
+
+else{
+
+p = M.filter(
+x => x[1] <= 300
+);
+
+}
+
+
+let x =
+p.find(y => y[5])
+|| p[0];
+
+
+document.querySelector("#reply").innerHTML =
+
+x
+
+?
+
+`
+
+<b>
+My pick: ${x[0]}
+</b>
+
+<br>
+
+<span class="muted">
+
+${x[2]}
+·
+${x[3] ? "Vegetarian" : "Non-Veg"}
+·
+${x[4] ? "Spicy" : "Mild"}
+
+</span>
+
+<br>
+<br>
+
+<span class="price">
+${money(x[1])}
+</span>
+
+<button
+class="btn"
+onclick="add(${M.indexOf(x)})"
+>
+
+Add it
+
+</button>
+
+`
+
+:
+
+"No matching dish found.";
+
+}
+
+
+/* =========================
+   BOOKING
+========================= */
+
+function book(e){
+
+e.preventDefault();
+
+toast(
+"Reservation request captured — connect a backend for real confirmation"
+);
+
+e.target.reset();
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function toast(s){
+
+let t =
+document.querySelector("#toast");
+
+t.textContent = s;
+
+t.classList.add("show");
+
+setTimeout(
+() => t.classList.remove("show"),
+2600
+);
+
+}
+
+
+/* =========================
+   MOBILE NAV
+========================= */
+
+function mobile(){
+
+let n =
+document.querySelector(".navlinks");
+
+n.style.display =
+n.style.display === "flex"
+? "none"
+: "flex";
+
+n.style.position = "absolute";
+
+n.style.right = "4%";
+
+n.style.top = "72px";
+
+n.style.flexDirection = "column";
+
+n.style.background = "#171714";
+
+n.style.padding = "18px";
+
+n.style.border = "1px solid #38352b";
+
+n.style.borderRadius = "18px";
+
+}
+
+
+/* INITIALIZE */
+
+draw();
+
+update();
+
+</script>
+
 </body>
 </html>
